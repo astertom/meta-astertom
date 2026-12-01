@@ -5,7 +5,7 @@ local_conf_header:
   common: |
     LICENSE_FLAGS_ACCEPTED = "commercial synaptics-killswitch"
     DISTRO_FEATURES += "ext2 bluetooth alsa pam opengl"
-    DISTRO_FEATURES_BACKFILL_CONSIDERED += "pulseaudio"
+    DISTRO_FEATURES_OPTED_OUT += "pulseaudio"
     PREFERRED_PROVIDER_jpeg = "libjpeg-turbo"
     PREFERRED_PROVIDER_jpeg-native = "libjpeg-turbo-native"
     MACHINE_FEATURES:remove = "apm"

@@ -12,12 +12,16 @@ Yocto layer for building Astertom distribution for reference boards.
 
 This layer depends on additional layers:
 
-- [poky](http://git.yoctoproject.org/cgit/cgit.cgi/poky)
-- [meta-openembedded](http://git.openembedded.org/meta-openembedded)
+- [bitbake](https://git.openembedded.org/bitbake) (branch `2.18`)
+- [openembedded-core](https://git.openembedded.org/openembedded-core)
+- [meta-yocto](https://git.yoctoproject.org/meta-yocto)
+- [meta-openembedded](https://git.openembedded.org/meta-openembedded)
 
 Optional:
 
-- [meta-raspberrypi](http://git.yoctoproject.org/cgit.cgi/meta-raspberrypi)
+- [meta-raspberrypi](https://git.yoctoproject.org/meta-raspberrypi)
+
+Supported Yocto Project release: 6.0 LTS (`wrynose`). All layers except `bitbake` use the `wrynose` branch. The exact commits are pinned in [kas/layers.yml](kas/layers.yml).
 
 ## Environment preparation
 
@@ -33,7 +37,7 @@ Clone required layers
 kas checkout meta-astertom/kas-rpi.yml
 ```
 
-Build `astertom-core-image
+Build `astertom-core-image`
 
 ```bash
 kas build meta-astertom/kas-rpi.yml
@@ -43,19 +47,19 @@ kas build meta-astertom/kas-rpi.yml
 
 According to yocto manual:
 
-- Clone all required layers inside some directory
-- Clone meta-aster layer inside the same directory
+- Clone all required repositories inside the same directory
+- Clone meta-astertom layer inside the same directory
 - Create build directory
 - Configure `bblayers.conf` file with proper paths
-- Configure `local.conf` file according to your need
-- For configuration files examples form `examples` directory of this layer can be used
+- Configure `local.conf` file according to your need and set `DISTRO = "astertom"`
+- Configuration fragments from the `kas` directory of this layer can be used as examples
 
 ## Building image and sdk
 
 Source environment script
 
 ```bash
-source [path_to_cloned_layers]/poky/oe-init-build-env [path_to_build_directory]
+source [path_to_cloned_layers]/openembedded-core/oe-init-build-env [path_to_build_directory]
 ```
 
 Building default image
@@ -74,6 +78,4 @@ bitbake astertom-core-image -c populate_sdk
 
 ## Additional informations
 
-- By default building process is configured to use [icecream](https://github.com/icecc/icecream) distributed compilation to use more machines to speed up build process. If only one machine will be used comment `INHERIT += "icecc"` line in `local.conf` file from build directory.
-
-- Images only have root user without password (`debug-tweaks` image feature enabled)
+- `astertom-dev-image` allows `root` to log in without a password. It is meant for development only. `astertom-core-image` does not enable this.

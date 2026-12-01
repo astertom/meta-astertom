@@ -5,7 +5,6 @@ header:
     - kas/storage.yml
     - kas/rpi.yml
     - kas/layers.yml
-    #- kas/icecc.yml
 
 machine: raspberrypi4-64
 distro: astertom
